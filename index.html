@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ôn trắc nghiệm MS Word và Excel – Bài 4</title>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3f6fa;--card:#fff;--ink:#1c2733;--mute:#5c6b7a;--line:#d5dde6;--word:#2b579a;--word-bg:#e6edf8;--ok:#217346;--ok-bg:#e3f3ea;--bad:#b3261e;--bad-bg:#fbe9e7;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10171f;--card:#18222c;--ink:#e8eef4;--mute:#9aabbb;--line:#2b3947;--word:#7aa2e3;--word-bg:#1d2d45;--ok:#5cc58a;--ok-bg:#16301f;--bad:#f2837b;--bad-bg:#3a1b19}}
+:root[data-theme="dark"]{--bg:#10171f;--card:#18222c;--ink:#e8eef4;--mute:#9aabbb;--line:#2b3947;--word:#7aa2e3;--word-bg:#1d2d45;--ok:#5cc58a;--ok-bg:#16301f;--bad:#f2837b;--bad-bg:#3a1b19}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:640px;margin:0 auto;padding:20px 16px 48px}
+h1{font-size:1.35rem;line-height:1.3;margin:8px 0 4px}
+.sub{color:var(--mute);margin:0 0 20px;font-size:.95rem}
+.stats{display:grid;grid-template-columns:repeat(5,1fr);border:1px solid var(--line);border-radius:10px;background:var(--card);overflow:hidden}
+.stats div{padding:12px 4px;text-align:center;border-left:1px solid var(--line)}
+.stats div:first-child{border-left:0}
+.stats b{display:block;font-size:1.25rem;line-height:1.2}
+.stats span{font-size:.72rem;color:var(--mute)}
+#sOk b{color:var(--ok)}#sBad b{color:var(--bad)}
+@media (max-width:480px){.stats{grid-template-columns:repeat(3,1fr)}.stats div{border-top:1px solid var(--line)}.stats div:nth-child(-n+3){border-top:0}.stats div:nth-child(4){border-left:0}}
+button{font:inherit;cursor:pointer}
+.btn{display:block;width:100%;padding:14px;margin-top:16px;border:0;border-radius:10px;background:var(--word);color:#fff;font-weight:700}
+.btn.ghost{background:transparent;color:var(--mute);border:1px solid var(--line);font-weight:500;margin-top:10px}
+:root:not([data-theme="light"]) .btn{color:#fff}
+.btn:focus-visible,.opt:focus-visible{outline:3px solid var(--word);outline-offset:2px}
+.bar{height:6px;background:var(--line);border-radius:3px;margin:4px 0 18px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--word);transition:width .25s}
+.meta{display:flex;justify-content:space-between;color:var(--mute);font-size:.88rem}
+.timer{font-weight:700;color:var(--word);font-variant-numeric:tabular-nums}.timer.low{color:var(--bad)}
+.q{font-size:1.1rem;font-weight:500;margin:0 0 16px;white-space:pre-wrap}
+.opt{display:flex;gap:10px;width:100%;text-align:left;padding:13px 14px;margin-bottom:10px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
+.opt em{font-style:normal;font-weight:700;color:var(--word);min-width:1.2em}
+.opt.ok{border-color:var(--ok);background:var(--ok-bg)}.opt.ok em{color:var(--ok)}
+.opt.bad{border-color:var(--bad);background:var(--bad-bg)}.opt.bad em{color:var(--bad)}
+.opt:disabled{cursor:default;color:var(--ink)}
+.fb{margin:6px 0 0;padding:12px 14px;border-radius:10px;font-weight:500}
+.fb.ok{background:var(--ok-bg);color:var(--ok)}.fb.bad{background:var(--bad-bg);color:var(--bad)}
+.score{font-size:3rem;font-weight:700;line-height:1.1;margin:8px 0 0;color:var(--word)}
+.wrong{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;margin-top:12px}
+.wrong p{margin:0 0 6px;white-space:pre-wrap}.wrong .y{color:var(--bad)}.wrong .r{color:var(--ok);font-weight:500}
+.empty{padding:20px;border:1px dashed var(--line);border-radius:10px;color:var(--mute);margin-top:16px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+<h1>Ôn trắc nghiệm MS Word và Excel – Bài 4</h1>
+<p class="sub">Chọn đáp án để biết đúng hay sai ngay. Thứ tự câu hỏi đảo ngẫu nhiên mỗi lần làm.</p>
+
+<section id="home">
+  <div class="stats">
+    <div><b id="sDone">0</b><span>Đã làm</span></div>
+    <div id="sOk"><b>0</b><span>Đúng</span></div>
+    <div id="sBad"><b>0</b><span>Sai</span></div>
+    <div><b id="sRate">0%</b><span>Tỷ lệ đúng</span></div>
+    <div><b id="sBest">–</b><span>Điểm cao nhất</span></div>
+  </div>
+  <p class="sub" id="count" style="margin-top:14px"></p>
+  <button class="btn" id="start">Bắt đầu làm bài</button>
+  <button class="btn ghost" id="reset">Xóa thống kê</button>
+</section>
+
+<section id="quiz" hidden>
+  <div class="meta"><span id="pos"></span><span id="timer" class="timer"></span><span id="live"></span></div>
+  <div class="bar"><i id="prog"></i></div>
+  <p class="q" id="qText"></p>
+  <div id="opts"></div>
+  <p class="fb" id="fb" hidden></p>
+  <button class="btn" id="next" hidden>Câu tiếp theo</button>
+</section>
+
+<section id="end" hidden>
+  <p class="sub" style="margin:0">Kết quả lần làm này</p>
+  <p class="score" id="eScore"></p>
+  <p class="sub" id="eDetail"></p>
+  <div id="eWrong"></div>
+  <button class="btn" id="again">Làm lại</button>
+  <button class="btn ghost" id="toHome">Về trang đầu</button>
+</section>
+</main>
+
+<script>
+// Mỗi câu: {q:"Nội dung", o:["A","B","C","D"], a:chỉ số đáp án đúng (0=A, 1=B, 2=C, 3=D)}
+var QUESTIONS = [
+{q:'Khi ô A3 của bảng tính MS-Excel chứa dữ liệu number là 23456, nếu nhập công thức trong 1 ô khác là =ROUND(A3,-3) thì sẽ hiện kết quả',o:['23456','23400','23000','#VALUE!'],a:2},
+{q:'Hàm =MONTH("09-Jan-2017") trong MS-Excel trả về kết quả theo kiểu định dạng General là',o:['1','9','09','2017'],a:0},
+{q:'Khi áp dụng chức năng Page Borders trong MS-Word, nếu xác lập Measure from là Edge of page thì ngoài việc khai báo các khoảng lề (Margin), còn có thể thực hiện thêm bao nhiêu tùy chọn',o:['1','2','3','Trên 3'],a:0},
+{q:'Phát biểu nào sau đây là không đúng về hàm INDEX của MS-Excel',o:['Trả về một giá trị hay tham chiếu đến một giá trị trong một bảng hoặc một mảng','Cú pháp có 2 dạng: INDEX(array,row_num,col_num) đối với dạng mảng và INDEX(reference,row_num,col_num,area_num) đối với dạng tham chiếu','Không cần sắp xếp các phần tử theo bất kỳ tiêu chí nào','Nếu các giá trị _num vượt quá phạm vi tham chiếu sẽ báo lỗi #REF?'],a:3},
+{q:'Với MS-Excel, phần Validation Criteria trong hộp thoại Data Validation liệt kê bao nhiêu mục cho phép chọn làm tiêu chí xác nhận dữ liệu',o:['2','3','4','Trên 4'],a:3},
+{q:'Với MS-Word, có thể chèn nhiều dạng đối tượng đồ họa khi truy cập vào tab',o:['Home','Insert','Page Layout (hoặc Layout)','View'],a:1},
+{q:'Với MS-Word, chức năng Page Color được áp dụng thống nhất cho',o:['Toàn bộ tài liệu','Phạm vi trang được chỉ định','Trang hiện hành','Trang đầu của tài liệu'],a:0},
+{q:'Với Table trong MS-Word, có mấy kiểu canh chỉnh (align) text trong ô',o:['4','5','6','Trên 6'],a:3},
+{q:'Nếu 1 ô của MS-Excel hiện kết quả #N/A? thì đó là',o:['Hàm HLOOKUP hoặc VLOOKUP không dò tìm được dữ liệu','Hàm MATCH không dò tìm được dữ liệu','Hàm INDEX không dò tìm được dữ liệu','Dữ liệu chuỗi'],a:3},
+{q:'Phát biểu nào sau đây là không đúng về hàm MATCH của MS-Excel',o:['Kết quả trả về là thứ tự vị trí của giá trị dò tìm được trong vùng dò tìm','Vùng dò tìm có thể là một mảng các giá trị hoặc tập hợp các ô trên cùng một cột hoặc một hàng','Các phần tử trong vùng dò không cần phải sắp xếp theo hướng tăng hoặc giảm với mọi cách dò (match_type)','Nếu không dò được sẽ thông báo lỗi #N/A'],a:2},
+{q:'Với MS-Word, chức năng Sort hỗ trợ tối đa bao nhiêu tiêu chí sắp xếp',o:['1','2','3','Trên 3'],a:2},
+{q:'Với MS-Excel, công thức =SUM(4,"1",TRUE,RIGHT("1A")) sẽ trả về kết quả',o:['5','6','7','#VALUE!'],a:3},
+{q:'Khi ô A1 của bảng tính MS-Excel chứa dữ liệu chuỗi là “2016”, nếu nhập công thức trong 1 ô khác là =LEN(“A1”) thì sẽ hiện kết quả',o:['1','2','4','2016'],a:1},
+{q:'Trường hợp nào sau đây không được MS-Excel chấp nhận',o:['=MIN(A7:A30)','=MAX(A7:A30)','=AVERAGE(A7:A30)','=DMIN(A7:A30)'],a:3},
+{q:'Với Page Color trong MS-Word thì không thể',o:['Tùy chỉnh độ trong suốt (Transparency)','Sử dụng mẫu gradient','Sử dụng mẫu pattern','Sử dụng mẫu texture hoặc picture'],a:0},
+{q:'Khi đang ở ô cuối của Table trong tài liệu MS-Word, nếu nhấn phím Tab thì điểm chèn sẽ chuyển',o:['Ra ngoài phạm vi Table','Đến ô đầu của Table','Đến ô đầu cùng hàng trong Table','Đến ô đầu của hàng tự động được chèn thêm ở cuối Table'],a:3},
+{q:'Phát biểu nào sau đây là sai về hàm SUM trong MS-Excel',o:['Có chức năng tính tổng các số','Số lượng đối mục tối đa là 30 với phiên bản 2003','Số lượng đối mục tối đa là 255 với phiên bản 2007 về sau','Số lượng đối mục tối đa không thay đổi giữa các phiên bản'],a:3},
+{q:'Table trong MS-Word không thể được tạo bằng cách',o:['Mở hộp Insert Table để khai báo','Sử dụng Draw Table hoặc các phím phù hợp (như: Enter + – | Space bar) để vẽ','Chuyển văn bản thông thường thành Table','Chuyển columns thành table'],a:3},
+{q:'Với MS-Word, loại đối tượng nào dưới đây không hiển thị trong Selection Pane',o:['Picture','Shape / Text Box','Chart / SmartArt','Equation'],a:3},
+{q:'Với MS-Excel, công thức =SUM(4,“1”, FALSE,LEFT(“1A”)) sẽ trả về kết quả',o:['5','6','7','#VALUE!'],a:1},
+{q:'Trong phạm vi Table của MS-Word, tổ hợp phím Ctrl+Tab có tác dụng',o:['Chuyển điểm chèn đến ô liền kề phía trước','Chuyển điểm chèn đến ô liền kề phía sau','Chuyển điểm chèn ra khỏi phạm vi Table','Đặt 1 Tab character ( ) phía trước điểm chèn'],a:3},
+{q:'Với các đoạn được chọn trong MS-Word, tổ hợp phím Ctrl+Q có tác dụng',o:['Trả Font color về màu Automatic','Trả Paragraph Alignment về kiểu canh trái','Trả về các xác lập định dạng ký tự theo Style được sử dụng cho nội dung','Trả về các xác lập định dạng đoạn theo Style được sử dụng cho nội dung'],a:3},
+{q:'Hàm SUMIFS của MS-Excel có chức năng tính tổng các dữ lệu number thỏa mãn',o:['Chỉ 1 điều kiện','1 số điều kiện giới hạn','Trên 1 điều kiện','1 hoặc nhiều điều kiện'],a:3},
+{q:'Khi ô A3 của bảng tính MS-Excel chứa dữ liệu number là 9, nếu nhập công thức trong 1 ô khác là =SQRT(A3) thì sẽ hiện kết quả',o:['3','9','81','#VALUE!'],a:0},
+{q:'Khi ô A2 của bảng tính MS-Excel chứa dữ liệu chuỗi là “Mua Xuan Tren Thanh Pho”, nếu nhập công thức trong 1 ô khác là =RIGHT(“A2”,10) thì sẽ hiện kết quả',o:['Thanh Pho','en Thanh Pho','A2','#REF!'],a:2},
+{q:'Với MS-Excel, công thức =SUM(4,“1”,TRUE,LEFT(“1A”)) sẽ trả về kết quả',o:['5','6','7','#VALUE!'],a:2},
+{q:'Với MS-Excel, các nội dung trong hộp thoại Data Validation được bố trí thành bao nhiêu tab',o:['2','3','4','Trên 4'],a:1},
+{q:'Format Painter có chức năng',o:['Tô màu ký tự','Tô màu nền','Định dạng ký tự và đoạn theo thiết lập mặc định','Sao chép định dạng'],a:3},
+{q:'Với MS-Word, 2 tổ hợp phím tắt của chức năng sao chép định dạng là',o:['Ctrl+C và Ctrl+V','Ctrl+Shift+C và Ctrl+Shift+V','Ctrl+Alt+C và Ctrl+Alt+V','Alt+Shift+C và Alt+Shift+V'],a:1},
+{q:'Khi vùng A1:A4 của bảng tính MS-Excel chứa dữ liệu lần lượt là: 1,A,B,C, nếu nhập công thức trong 1 ô khác là =AVERAGE(A1:A4) thì sẽ hiện kết quả',o:['0.25','1','#VALUE!','#REF!'],a:1},
+{q:'Format Painter trong MS-Word không thể sao chép định dạng cho',o:['Text','Shape','Picture','SmartArt'],a:3},
+{q:'Nếu ô A3 của bảng tính MS-Excel chứa dữ liệu number là -120 thì công thức nào sau đây sẽ cho giá trị là 120',o:['=SQRT(A3)','=INT(A3)','=ABS(A3)','=MAX(A3)'],a:2},
+{q:'Với Text trong MS-Word, không thể áp dụng hiệu ứng',o:['Shadow','Reflection','Glow','Soft Edges'],a:3},
+{q:'Với MS-Word, không thể tùy chọn',o:['Section sau có Header / Footer giống hoặc khác với section liền kề phía trước','Trang đầu trong section có Header / Footer khác với các trang còn lại','Trang cuối trong section có Header / Footer khác với các trang còn lại','Trang chẵn trong section có Header / Footer khác với trang lẻ'],a:2},
+{q:'Với MS-Excel, có thể thay thế hàm VLOOKUP bằng cách kết hợp các hàm',o:['HLOOKUP và IF','HLOOKUP và MATCH','INDEX và MATCH','MATCH và IF'],a:2},
+{q:'Phát biểu nào sau đây là không đúng về hàm HLOOKUP của MS-Excel',o:['Dò tìm giá trị từ cột đầu (bên trái) của một bảng dữ liệu để trả về 1 giá trị nằm cùng hàng với giá trị dò được','Dò tìm giá trị từ hàng đầu (bên trên) của một bảng dữ liệu để trả về 1 giá trị nằm cùng cột với giá trị dò được','Về giá trị dò, có thể tùy chọn dò chính xác hoặc tương đối gần bằng','Nếu không dò được sẽ thông báo lỗi #N/A'],a:0},
+{q:'Với Character style trong MS-Word, không thể xác lập thuộc tính',o:['Font','Text Effects','Border and Shading','Bullets and Numbering'],a:3},
+{q:'Với nội dung văn bản được chọn trong MS-Word, tổ hợp phím Ctrl+Space Bar có tác dụng',o:['Trả Font color về màu Automatic','Trả Paragraph Alignment về kiểu canh trái','Trả về các xác lập định dạng ký tự theo Style được sử dụng cho nội dung','Trả về các xác lập định dạng đoạn theo Style được sử dụng cho nội dung'],a:2},
+{q:'Trong 1 ô của bảng tính MS-Excel, nếu nhập =MID("K7012",3,2) sẽ hiện kết quả',o:['1','01','701','#NAME?'],a:1},
+{q:'Khi vùng A1:A4 của bảng tính MS-Excel chứa dữ liệu lần lượt là: A,2,3,4, nếu nhập công thức trong 1 ô khác là =COUNT(A1:A4) thì sẽ hiện kết quả',o:['1','3','4','9'],a:1},
+{q:'Với MS-Word, có thể tạo Header / Footer bằng cách chọn lệnh từ tab',o:['Insert','Page Layout (hoặc Layout)','References','Review'],a:0},
+{q:'Với MS-Word, nếu áp dụng chức năng Page Borders thì mục Apply to liệt kê bao nhiêu tùy chọn',o:['2','3','4','Trên 4'],a:2},
+{q:'Với MS-Word, chức năng Watermark được áp dụng cho',o:['Toàn bộ tài liệu','Phạm vi trang được chỉ định','Trang hiện hành','Trang đầu của tài liệu'],a:0},
+{q:'Với Table trong MS-Word thì phát biểu nào sau đây là sai',o:['Có thể chèn hình ảnh vào các ô của Table','Có thể chèn Table vào Text Box hoặc các Shape cho chèn Text','Có thể cho / không cho bố trí Text bên trái và phải Table','Có thể cho / không cho bố trí Text phủ lên Table'],a:3},
+{q:'Để thuận tiện cho việc quản lý các đối tượng đồ họa trong tài liệu MS-Word, có thể mở Selection Pane từ tab',o:['Home','Insert','References','Review'],a:0},
+{q:'Nếu ô A5 trong MS-Excel chứa dữ liệu number hiển thị kiểu định dạng ngày là 14/04/2017 thì hàm =DAY(A5) sẽ trả về kết quả theo kiểu định dạng General là',o:['2017','4','14','42839 (ngày 14/04/2017 hiển thị theo kiểu định dạng General)'],a:2},
+{q:'Với Table trong MS-Word thì không thể',o:['Trộn nhiều ô liền kề thành 1 ô','Phân chia 1 ô thành nhiều ô','Bố trí text theo phương chéo trong ô','Tùy chọn cho hiện lặp lại nội dung dòng muốn làm tiêu đề khi sang trang'],a:2},
+{q:'Khi áp dụng chức năng Page Borders trong MS-Word, nếu xác lập Measure from là Text thì ngoài việc khai báo các khoảng lề (Margin), còn có thể thực hiện thêm bao nhiêu tùy chọn',o:['1','2','3','Trên 3'],a:3},
+{q:'Phát biểu nào sau đây là không đúng về hàm VLOOKUP của MS-Excel',o:['Dò tìm giá trị từ cột đầu (bên trái) của một bảng dữ liệu để trả về 1 giá trị nằm cùng hàng với giá trị dò được','Dò tìm giá trị từ hàng đầu (bên trên) của một bảng dữ liệu để trả về 1 giá trị nằm cùng cột với giá trị dò được','Về giá trị dò, có thể tùy chọn dò chính xác hoặc tương đối gần bằng','Nếu không dò được sẽ thông báo lỗi #N/A'],a:1},
+{q:'Với MS-Word, không thể tạo Header / Footer bằng cách',o:['Chọn lệnh từ tab Insert','Chọn lệnh từ tab Layout (hoặc Layout)','Double-click vào vùng Top Margin','Double-click vào vùng Bottom Margin'],a:1},
+{q:'Công thức =INT(15/6)+MOD(3,7) cho kết quả:',o:['2','3','4','5'],a:3},
+{q:'Với Paragraph style trong MS-Word, không thể xác lập thuộc tính',o:['Font','Border and Shading','Bullets and Numbering','Columns'],a:3},
+{q:'Với MS-Excel, nhóm nào sau đây liệt kê tên các tab trong hộp thoại Data Validation',o:['Settings, Input Message, Error Alert','Settings, Message, Error','Settings, Input, Error','Settings, Message, Alert'],a:0},
+{q:'Trong 1 ô của bảng tính MS-Excel, nếu nhập =MID("K7012",3,2)*1 sẽ hiện kết quả',o:['#VALUE!','1','01','701'],a:1},
+{q:'Với MS-Excel, công thức =MAX(2,3,9)-MIN(2,3,9)+COUNT(0,1,"ABC") sẽ trả về kết quả',o:['7','8','9','#VALUE!'],a:2},
+{q:'Khi ô A2 của bảng tính MS-Excel chứa dữ liệu number là 10, nếu nhập công thức trong 1 ô khác là =PRODUCT(A2,2) thì sẽ hiện kết quả',o:['5','8','12','20'],a:3},
+{q:'Selection Pane trong MS-Word không hỗ trợ',o:['Chọn 1 hoặc nhiều đối tượng đồ họa trong trang tài liệu','Chọn nội dung Text trong trang tài liệu','Cho ẩn / hiện các đối tượng đồ họa trong trang tài liệu','Chỉnh trật tự xếp chồng các đối tượng đồ họa trong trang tài liệu'],a:1},
+{q:'Watermark trong MS-Word không thể là',o:['Hình ảnh','Text nằm ngang','Text nằm dọc','Text nằm chéo'],a:2},
+{q:'Các đối mục của hàm DATE trong MS-Excel có thứ tự là',o:['day, month, year','year, month, day','year, day, month','month, day, year'],a:1},
+{q:'Khi đang chọn 1 hoặc nhiều đối tượng đồ họa trong tài liệu MS-Word, không thể mở Selection Pane từ tab',o:['Home','Page Layout (hoặc Layout)','Review','Format'],a:2}
+];
+
+var KEY = "ms-we-bai4-stats";
+var L = ["A","B","C","D"];
+var st = load();
+function load(){
+  try{var s=JSON.parse(localStorage.getItem(KEY));if(s&&typeof s.done==="number")return s}catch(e){}
+  return {done:0,ok:0,bad:0,best:null};
+}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}}
+function $(id){return document.getElementById(id)}
+function show(id){["home","quiz","end"].forEach(function(s){$(s).hidden=(s!==id)})}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+function fmt(n){return (Math.round(n*10)/10).toString().replace(".",",")}
+
+function renderHome(){
+  $("sDone").textContent=st.done;
+  $("sOk").firstChild.textContent=st.ok;
+  $("sBad").firstChild.textContent=st.bad;
+  $("sRate").textContent=st.done?Math.round(st.ok*100/st.done)+"%":"0%";
+  $("sBest").textContent=st.best==null?"–":fmt(st.best)+"/10";
+  var n=QUESTIONS.length;
+  $("count").textContent=n?"Hiện có "+n+" câu hỏi. Thời gian làm bài: 60 phút.":"";
+  $("start").hidden=!n;
+  var old=document.querySelector(".empty");if(old)old.remove();
+  if(!n){var d=document.createElement("div");d.className="empty";d.textContent="Chưa có câu hỏi nào. Hãy thêm câu hỏi vào trang.";$("count").after(d)}
+  show("home");
+}
+
+var order,idx,right,wrongs,locked,tId=null,endAt=0,timedOut=false,LIMIT=60*60;
+function pad(n){return n<10?"0"+n:""+n}
+function stopTimer(){if(tId){clearInterval(tId);tId=null}}
+function tick(){
+  var s=Math.max(0,Math.ceil((endAt-Date.now())/1000));
+  var el=$("timer");el.textContent="Còn lại "+pad(Math.floor(s/60))+":"+pad(s%60);
+  el.className="timer"+(s<=300?" low":"");
+  if(s<=0){timedOut=true;finish()}
+}
+function startTimer(){stopTimer();endAt=Date.now()+LIMIT*1000;tick();tId=setInterval(tick,500)}
+function begin(){
+  order=shuffle(QUESTIONS);idx=0;right=0;wrongs=[];timedOut=false;startTimer();
+  show("quiz");ask();
+}
+function ask(){
+  var q=order[idx];locked=false;
+  $("pos").textContent="Câu "+(idx+1)+"/"+order.length;
+  $("live").textContent="Đúng: "+right;
+  $("prog").style.width=(idx*100/order.length)+"%";
+  $("qText").textContent=q.q;
+  $("fb").hidden=true;$("next").hidden=true;
+  var box=$("opts");box.innerHTML="";
+  q.o.forEach(function(t,i){
+    var b=document.createElement("button");b.className="opt";b.type="button";
+    var e=document.createElement("em");e.textContent=L[i];
+    var s=document.createElement("span");s.textContent=t;
+    b.appendChild(e);b.appendChild(s);
+    b.onclick=function(){pick(i)};
+    box.appendChild(b);
+  });
+  window.scrollTo(0,0);
+}
+function pick(i){
+  if(locked)return;locked=true;
+  var q=order[idx],bs=$("opts").children,good=(i===q.a);
+  for(var k=0;k<bs.length;k++){bs[k].disabled=true}
+  bs[q.a].classList.add("ok");
+  if(!good)bs[i].classList.add("bad");
+  st.done++;if(good){st.ok++;right++}else{st.bad++;wrongs.push({q:q,pick:i})}
+  save();
+  var fb=$("fb");fb.hidden=false;fb.className="fb "+(good?"ok":"bad");
+  fb.textContent=good?"Đúng rồi!":"Sai. Đáp án đúng là "+L[q.a]+". "+q.o[q.a];
+  $("live").textContent="Đúng: "+right;
+  var nx=$("next");nx.hidden=false;
+  nx.textContent=(idx===order.length-1)?"Xem kết quả":"Câu tiếp theo";
+  nx.focus({preventScroll:true});
+}
+function finish(){
+  stopTimer();
+  var score=right*10/order.length;
+  if(st.best==null||score>st.best)st.best=score;
+  save();
+  $("eScore").textContent=fmt(score)+"/10";
+  $("eDetail").textContent="Đúng "+right+"/"+order.length+" câu"+(st.best===score?" – điểm cao nhất của bạn":" – điểm cao nhất: "+fmt(st.best)+"/10");
+  var un=order.length-right-wrongs.length;
+  if(timedOut||un>0)$("eDetail").textContent=(timedOut?"Hết giờ! ":"")+(un>0?"Chưa làm "+un+" câu. ":"")+$("eDetail").textContent;
+  var w=$("eWrong");w.innerHTML="";
+  if(!wrongs.length){var p=document.createElement("p");p.textContent="Bạn trả lời đúng tất cả các câu.";w.appendChild(p)}
+  else{
+    var h=document.createElement("h2");h.style.fontSize="1.05rem";h.textContent="Các câu làm sai ("+wrongs.length+")";w.appendChild(h);
+    wrongs.forEach(function(x){
+      var d=document.createElement("div");d.className="wrong";
+      var a=document.createElement("p");a.textContent=x.q.q;
+      var b=document.createElement("p");b.className="y";b.textContent="Bạn chọn: "+L[x.pick]+". "+x.q.o[x.pick];
+      var c=document.createElement("p");c.className="r";c.textContent="Đáp án đúng: "+L[x.q.a]+". "+x.q.o[x.q.a];
+      d.appendChild(a);d.appendChild(b);d.appendChild(c);w.appendChild(d);
+    });
+  }
+  show("end");window.scrollTo(0,0);
+}
+$("start").onclick=begin;
+$("again").onclick=begin;
+$("toHome").onclick=renderHome;
+$("next").onclick=function(){idx++;if(idx>=order.length)finish();else ask()};
+$("reset").onclick=function(){
+  if(confirm("Xóa toàn bộ thống kê đã lưu trên trình duyệt này?")){st={done:0,ok:0,bad:0,best:null};save();renderHome()}
+};
+renderHome();
+</script>
+</body>
+</html>
